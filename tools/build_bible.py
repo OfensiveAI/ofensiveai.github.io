@@ -49,6 +49,13 @@ for i, name in enumerate(BOOKS):
             out["v"][vid] = chs
     with open(os.path.join(OUT, "b", f"{i+1}.json"), "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    # One small file per chapter (all versions side by side) for fast loading.
+    cdir = os.path.join(OUT, "c", str(i + 1))
+    os.makedirs(cdir, exist_ok=True)
+    for c in range(1, nch + 1):
+        ch = {vid: chs[c - 1] for vid, chs in out["v"].items() if c <= len(chs) and any(chs[c - 1])}
+        with open(os.path.join(cdir, f"{c}.json"), "w") as f:
+            json.dump({"v": ch}, f, ensure_ascii=False, separators=(",", ":"))
     index_books.append({"n": name, "c": nch})
 json.dump({"version": 1,
            "versions": [{"id": a, "abbr": b, "name": c, "lang": d, "note": e} for a, b, c, d, e in VERSIONS],
