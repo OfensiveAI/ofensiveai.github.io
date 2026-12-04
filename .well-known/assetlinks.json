@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "com.kolo.heavenradio",
       "sha256_cert_fingerprints": [
-        "68:A7:B3:49:16:51:C9:A0:2E:48:45:D0:29:B2:F6:3F:25:E7:5F:81:F7:46:7D:D7:3A:AB:80:83:BD:03:3E:17"
+        "68:A7:B3:49:16:51:C9:A0:2E:48:45:D0:29:B2:F6:3F:25:E7:5F:81:F7:46:7D:D7:3A:AB:80:83:BD:03:3E:17",
+        "FF:5B:27:92:53:4F:63:81:42:B4:A0:3D:6C:60:6E:44:63:F7:8C:CE:E7:1E:93:03:A2:1C:2E:AA:D8:20:22:AF"
       ]
     }
   }
