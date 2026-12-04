@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.kolo.heavenradio",
+      "sha256_cert_fingerprints": [
+        "68:A7:B3:49:16:51:C9:A0:2E:48:45:D0:29:B2:F6:3F:25:E7:5F:81:F7:46:7D:D7:3A:AB:80:83:BD:03:3E:17"
+      ]
+    }
+  }
+]
