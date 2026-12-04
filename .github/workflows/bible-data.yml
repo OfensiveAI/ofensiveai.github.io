@@ -1,0 +1,26 @@
+name: Build Bible data
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download public-domain texts
+        run: |
+          mkdir -p /tmp/src
+          for v in KJV BSB NHEB ASV AKJV ACV OEB BBE YLT Darby Webster DRC Geneva1599 SpaRV; do
+            curl -sSfL -o /tmp/src/$v.json "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/$v.json"
+          done
+          ls -la /tmp/src
+      - name: Build per-book files
+        run: python3 tools/build_bible.py /tmp/src bible/v1
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bible
+          git commit -m "Update Bible data" || echo "No changes"
+          git push
