@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Then & Now player</title>
+<style>
+html,body{margin:0;height:100%;background:#120B24;overflow:hidden;font-family:-apple-system,system-ui,sans-serif}
+.half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:#120B24}
+#a{top:0;border-bottom:3px solid #FF3EA5}#b{bottom:0}
+iframe{width:100%;height:100%;border:0}
+.tag{position:absolute;left:12px;top:10px;z-index:2;padding:4px 10px;border-radius:999px;font:800 12px/1 -apple-system,system-ui,sans-serif;letter-spacing:1.5px;color:#120B24}
+#a .tag{background:#FF9A3C}#b .tag{background:#19E3C8}
+.one{position:absolute;inset:0}
+.msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#B9A8D6;font-size:14px}
+</style>
+</head><body>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search), ok=function(s){return /^\d{6,25}$/.test(s||'')};
+  var src=function(id){return 'https://www.tiktok.com/player/v1/'+id+'?autoplay=1&loop=1&music_info=0&description=0&rel=0'};
+  var frame=function(id){var f=document.createElement('iframe');f.src=src(id);f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';return f};
+  var a=p.get('a'), b=p.get('b'), one=p.get('tt');
+  if(ok(one)){var d=document.createElement('div');d.className='one';d.appendChild(frame(one));document.body.appendChild(d);return}
+  [['a',a,p.get('la')||'THEN'],['b',b,p.get('lb')||'NOW']].forEach(function(x){
+    var d=document.createElement('div');d.className='half';d.id=x[0];
+    var t=document.createElement('div');t.className='tag';t.textContent=x[2];d.appendChild(t);
+    if(ok(x[1]))d.appendChild(frame(x[1]));else{var m=document.createElement('div');m.className='msg';m.textContent='Clip not found';d.appendChild(m)}
+    document.body.appendChild(d);
+  });
+})();
+</script>
+</body></html>
