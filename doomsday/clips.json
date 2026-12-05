@@ -1,0 +1,399 @@
+{
+ "version": 1,
+ "premiere": "2026-12-18T00:00:00",
+ "previews": "2026-12-17T19:00:00",
+ "trailers": [
+  {
+   "id": "Wb8Tq_HD4E8",
+   "t": "Final Trailer"
+  },
+  {
+   "id": "irVNGjRFZGk",
+   "t": "Official Trailer"
+  },
+  {
+   "id": "X1aFkAkFASk",
+   "t": "Special Look"
+  },
+  {
+   "id": "399Ez7WHK5s",
+   "t": "Teaser"
+  }
+ ],
+ "channels": [
+  {
+   "key": "hype",
+   "name": "Hype",
+   "sub": "Opening-night reactions and trailer hype",
+   "clips": [
+    {
+     "id": "7667833827590524182",
+     "u": "marvel_theorie",
+     "t": "Marvel audience reactions are CRAZY"
+    },
+    {
+     "id": "7180736983591882010",
+     "u": "reactionschannel",
+     "t": "Wish I could watch this again for the first time"
+    },
+    {
+     "id": "7671096301366332686",
+     "u": "kjuah7",
+     "t": "Top 5 Endgame audience reactions"
+    },
+    {
+     "id": "7068284572709965061",
+     "u": "avengers__assembled",
+     "t": "Everybody went crazy for this moment"
+    },
+    {
+     "id": "7706277954782891284",
+     "u": "marvelversemcu",
+     "t": "Endgame audience reactions"
+    },
+    {
+     "id": "7678080316925562115",
+     "u": "itsdafreakinbatt",
+     "t": "Cinema reaction to Thor"
+    },
+    {
+     "id": "7557980244683001143",
+     "u": "justnikkei",
+     "t": "Phase 3 hit different"
+    },
+    {
+     "id": "7675570426105384222",
+     "u": "sacredtimelinecuts",
+     "t": "Thor really had one job"
+    },
+    {
+     "id": "7689274338700168466",
+     "u": "gscinemas",
+     "t": "Endgame across three screens"
+    },
+    {
+     "id": "7669487648809012502",
+     "u": "marvelstation_",
+     "t": "One of the craziest cinema experiences ever"
+    },
+    {
+     "id": "7672166635091905814",
+     "u": "khalidega1",
+     "t": "So beautiful"
+    },
+    {
+     "id": "7689501507351235860",
+     "u": "kotylira",
+     "t": "The screams in that theater"
+    },
+    {
+     "id": "7690345947808681247",
+     "u": "mauimalaikham7",
+     "t": "Endgame Encore was so peak"
+    },
+    {
+     "id": "7634753758018211102",
+     "u": "thatonereactiongirl",
+     "t": "First-time Endgame watch"
+    },
+    {
+     "id": "7690398291766316319",
+     "u": "freakypasta530i",
+     "t": "Endgame reaction, by request"
+    },
+    {
+     "id": "7319223249487891754",
+     "u": "epichollywoodfilmcli",
+     "t": "The portal scene"
+    },
+    {
+     "id": "7179991778605550891",
+     "u": "406northlane",
+     "t": "T'Challa walks out of the portal"
+    },
+    {
+     "id": "7688733931922803981",
+     "u": "thenerdnexus07",
+     "t": "Epic portal scene"
+    },
+    {
+     "id": "7690043890971282702",
+     "u": "amazingstudios01",
+     "t": "Screaming loudest for Bucky"
+    },
+    {
+     "id": "7632350573068651796",
+     "u": "voxcinemas",
+     "t": "7 years ago today: Endgame"
+    },
+    {
+     "id": "7514765091615706370",
+     "u": "socialredhead",
+     "t": "Felt like the midnight premiere"
+    },
+    {
+     "id": "7711395597894405389",
+     "u": "themediaknights",
+     "t": "What did they just show us?!"
+    },
+    {
+     "id": "7711391386997738783",
+     "u": "sammyjreacts",
+     "t": "Final trailer: insane reaction"
+    },
+    {
+     "id": "7711371778592869645",
+     "u": "dripxzyt",
+     "t": "Doomsday trailer reaction"
+    },
+    {
+     "id": "7715574120674610463",
+     "u": "creelproductions",
+     "t": "\"Victor, did you do this?!\""
+    },
+    {
+     "id": "7715260616725761287",
+     "u": "mysteryinkorporated",
+     "t": "They're back: our trailer reaction"
+    },
+    {
+     "id": "7715499445072186637",
+     "u": "karow_8",
+     "t": "Reacting to the new Doomsday teaser"
+    },
+    {
+     "id": "7715521819100450061",
+     "u": "piffpeterson",
+     "t": "New Doomsday trailer reaction"
+    },
+    {
+     "id": "7715596733975235879",
+     "u": "entityexpress",
+     "t": "New Doomsday teaser"
+    },
+    {
+     "id": "7715620627989712136",
+     "u": "gscinemas",
+     "t": "New Doomsday teaser in cinemas"
+    },
+    {
+     "id": "7713870378405219605",
+     "u": "j.rdanlucas",
+     "t": "Genuine hype overload"
+    },
+    {
+     "id": "7715636350778707213",
+     "u": "mr_bernstine",
+     "t": "The Avengers are back"
+    },
+    {
+     "id": "7714290017849429266",
+     "u": "prettypoison828",
+     "t": "Happy Doomsday month, everyone"
+    },
+    {
+     "id": "7715488873626815775",
+     "u": "preavengers",
+     "t": "14 days left till Doomsday"
+    },
+    {
+     "id": "7715547378870226215",
+     "u": "marveluniverseupdate",
+     "t": "New Doomsday teaser drop"
+    },
+    {
+     "id": "7715611930764872991",
+     "u": "talkjohntalk",
+     "t": "Every teaser gets better"
+    },
+    {
+     "id": "7714327208021495070",
+     "u": "denzel_greene",
+     "t": "Doomsday will probably break records"
+    },
+    {
+     "id": "7715442583706586381",
+     "u": "screamishofficial",
+     "t": "This movie is going to be insane"
+    },
+    {
+     "id": "7715432043902930215",
+     "u": "spiderm4nst0ry",
+     "t": "The countdown has begun"
+    },
+    {
+     "id": "7715625267611454753",
+     "u": "themarvelvault",
+     "t": "New Doomsday teaser!"
+    },
+    {
+     "id": "7715620953564253470",
+     "u": "thereelzero",
+     "t": "The new Doomsday teaser"
+    },
+    {
+     "id": "7695865724752923937",
+     "u": "sanplanetreview",
+     "t": "Paying extra for the big screen"
+    }
+   ]
+  },
+  {
+   "key": "pred",
+   "name": "Past Doomsdays",
+   "sub": "Y2K, 2012, the Rapture and the Doomsday Clock",
+   "clips": [
+    {
+     "id": "7589781892677897502",
+     "u": "chasingwaterfalls921",
+     "t": "Did you believe in the Y2K bug?"
+    },
+    {
+     "id": "7454742260983303467",
+     "u": "kare11news",
+     "t": "Did you catch the Y2K bug? 25 years later"
+    },
+    {
+     "id": "7709742650202590477",
+     "u": "domknowslasvegas",
+     "t": "POV: It's December 31, 1999"
+    },
+    {
+     "id": "7487038992441953567",
+     "u": "thisiscory",
+     "t": "Y2K study guide"
+    },
+    {
+     "id": "7184017859478129962",
+     "u": "incomplete_thoughts",
+     "t": "This thing scared the world in 1999"
+    },
+    {
+     "id": "7686270506005237023",
+     "u": "designzbywawa1",
+     "t": "How the world prepped for Y2K"
+    },
+    {
+     "id": "7650138212484074765",
+     "u": "a_town_talk",
+     "t": "Y2K: the bug in the computers"
+    },
+    {
+     "id": "7318098449780575530",
+     "u": "peachmention",
+     "t": "Classic news clip: Y2K doomsday"
+    },
+    {
+     "id": "7318812544506858794",
+     "u": "retrobayarea",
+     "t": "1999 news report on Y2K"
+    },
+    {
+     "id": "7588804858447285517",
+     "u": "rickeywallace0",
+     "t": "Watching the clock hit 2000"
+    },
+    {
+     "id": "7468059635946196226",
+     "u": "clivebird",
+     "t": "They keep saying the world will end"
+    },
+    {
+     "id": "7281944897106677038",
+     "u": "marie.in.tennessee",
+     "t": "Don't fall for it again"
+    },
+    {
+     "id": "7715138628158229790",
+     "u": "commandervain",
+     "t": "Predicted in 1994?"
+    },
+    {
+     "id": "7686971539773803790",
+     "u": "tvhush",
+     "t": "December 21, 2012"
+    },
+    {
+     "id": "7682384032612617503",
+     "u": "enochs.gate",
+     "t": "Dec 21, 2012 was supposed to be the end"
+    },
+    {
+     "id": "7629084621027675405",
+     "u": "infamouscoolkid",
+     "t": "It's the end of the world"
+    },
+    {
+     "id": "7346242802772233503",
+     "u": "maiyasthinkingoutlou",
+     "t": "Things haven't been the same since 2012"
+    },
+    {
+     "id": "7713998686732209421",
+     "u": "rebornroll",
+     "t": "Born in 2012?"
+    },
+    {
+     "id": "7707504368894889229",
+     "u": "wendwosonbekele4",
+     "t": "The next doomsday prediction"
+    },
+    {
+     "id": "7553528641112591671",
+     "u": "sirroyy",
+     "t": "Rapture update: still here"
+    },
+    {
+     "id": "7553243206725487927",
+     "u": "blueridgeavl",
+     "t": "September 23, 2025: the day after"
+    },
+    {
+     "id": "7688910163255905567",
+     "u": "jazzjwarren",
+     "t": "Happy rapture-versary"
+    },
+    {
+     "id": "7659509398343044372",
+     "u": "martinangeltvyaps",
+     "t": "Remember the rapture?"
+    },
+    {
+     "id": "7600182294309047582",
+     "u": "cnn",
+     "t": "The atomic history behind the Doomsday Clock"
+    },
+    {
+     "id": "7608189677480332575",
+     "u": "willplayzlsr",
+     "t": "What is the Doomsday Clock?"
+    },
+    {
+     "id": "7602448358564842782",
+     "u": "icycol",
+     "t": "85 seconds to midnight"
+    },
+    {
+     "id": "7711016932534734102",
+     "u": "trueandtrending",
+     "t": "What if the Doomsday Clock hit midnight?"
+    },
+    {
+     "id": "7465518592910495007",
+     "u": "seandreww",
+     "t": "The Doomsday Clock explained"
+    },
+    {
+     "id": "7328098520538402090",
+     "u": "bulletinatomic",
+     "t": "Bill Nye on the Doomsday Clock"
+    },
+    {
+     "id": "7600239479219080468",
+     "u": "filspixel",
+     "t": "The Doomsday Clock is a metaphor"
+    }
+   ]
+  }
+ ]
+}
