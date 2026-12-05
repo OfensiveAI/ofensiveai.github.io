@@ -1,105 +1,147 @@
 {
- "version": 2,
+ "v": 3,
  "minLikes": 10000,
+ "updated": "2026-12-05",
  "matchups": [
   {
-   "t": "Night Drive",
-   "s": "Cruising the strip after dark",
+   "sec": "Night Drives",
+   "t": "Neon Nights",
+   "s": "Same city after dark, 24 years apart",
    "a": "7480219778146209032",
    "ua": "iskndream",
    "la": 131700,
-   "b": "7715331768517266727",
-   "ub": "gta.vi.tipsandtric",
-   "lb": 30300
+   "b": "7711915427324005671",
+   "ub": "szymson70",
+   "lb": 47800
   },
   {
-   "t": "The Vibe",
-   "s": "Pastel streets vs living, breathing crowds",
-   "a": "7604635785958001937",
-   "ua": "ambience.log",
-   "la": 181800,
-   "b": "7713646092511923469",
-   "ub": "kingjayclouted",
-   "lb": 33000
+   "sec": "Night Drives",
+   "t": "Highway Run",
+   "s": "Full speed on the freeway",
+   "a": "7660907223287205141",
+   "ua": "iskndream",
+   "la": 41600,
+   "b": "7711680786327424286",
+   "ub": "vrxwlf",
+   "lb": 94000
   },
   {
-   "t": "Growing Up",
-   "s": "The game we grew up on vs the one we waited for",
-   "a": "7712866486737636631",
-   "ua": "gtaretrovibe",
-   "la": 24200,
-   "b": "7715310948017261845",
-   "ub": "makahahaaha",
-   "lb": 52000
-  },
-  {
-   "t": "Back in Town",
-   "s": "Same city, 24 years apart",
-   "a": "7713665216155979016",
-   "ua": "typicalgamer",
-   "la": 24500,
-   "b": "7713056407490284814",
-   "ub": "leonidapolice",
-   "lb": 10100
-  },
-  {
-   "t": "Childhood",
-   "s": "Old memories vs new moments",
-   "a": "7708059655536250134",
-   "ua": "gtaretrovibe",
-   "la": 47000,
-   "b": "7714985439618207015",
-   "ub": "sn0wwhiit3",
-   "lb": 353000
-  },
-  {
-   "t": "Good Old Days",
-   "s": "Then and now, side by side",
-   "a": "7643959303816154398",
-   "ua": "drewjenkz",
-   "la": 15000,
-   "b": "7712908384940428575",
-   "ub": "poggerclipz",
-   "lb": 14000
-  },
-  {
-   "t": "The City",
-   "s": "How the skyline changed",
+   "sec": "Night Drives",
+   "t": "Downtown",
+   "s": "Rolling into downtown",
    "a": "7604795214397492497",
    "ua": "ambience.log",
    "la": 29800,
-   "b": "7711562831669366047",
-   "ub": "schlayerr",
-   "lb": 71000
+   "b": "7712241399277636895",
+   "ub": "capobecutn",
+   "lb": 61200
   },
   {
-   "t": "Legacy",
-   "s": "Where it started vs where it is now",
-   "a": "7709927345213148430",
-   "ua": "cinemalegacyoffi",
-   "la": 12000,
-   "b": "7707712593078652191",
-   "ub": "abcnews",
-   "lb": 59000
+   "sec": "Night Drives",
+   "t": "On the Water",
+   "s": "Boats then, a whole ferry now",
+   "a": "7640530216196082965",
+   "ua": "iskndream",
+   "la": 37800,
+   "b": "7715331768517266727",
+   "ub": "gta.vi.tipsandtricks",
+   "lb": 30300
+  },
+  {
+   "sec": "On the Radio",
+   "t": "Flash FM",
+   "s": "The station that defined it, then its return",
+   "a": "7447577363338120490",
+   "ua": "chaosplayz223",
+   "la": 94600,
+   "b": "7711131829583088909",
+   "ub": "fiscooemo",
+   "lb": 23700
+  },
+  {
+   "sec": "On the Radio",
+   "t": "Best Songs",
+   "s": "Top tracks on the radio, then and now",
+   "a": "7501486831750466847",
+   "ua": "chaosplayz223",
+   "la": 63200,
+   "b": "7711567868462189837",
+   "ub": "fiscooemo",
+   "lb": 205000
+  },
+  {
+   "sec": "On the Radio",
+   "t": "Station Surfing",
+   "s": "Flipping through the dial",
+   "a": "7642400943635565844",
+   "ua": "sigaojogo",
+   "la": 28300,
+   "b": "7715106558937484566",
+   "ub": "gta6informer",
+   "lb": 33800
+  },
+  {
+   "sec": "The Story",
+   "t": "The Hero",
+   "s": "Tommy alone vs Jason and Lucia together",
+   "a": "7498875602892508438",
+   "ua": "rdr.outlaw",
+   "la": 11400,
+   "b": "7711768966292573462",
+   "ub": "mtsfax",
+   "lb": 464700
+  },
+  {
+   "sec": "The Story",
+   "t": "Toughest Mission",
+   "s": "The mission everyone remembers",
+   "a": "7509500394612083976",
+   "ua": "fxyplaytt",
+   "la": 44800,
+   "b": "7714365436036500750",
+   "ub": "nxptrite_gd",
+   "lb": 383900
+  },
+  {
+   "sec": "Old Vice City",
+   "t": "The Original Vibe",
+   "s": "2002 ambience vs finding Tommy's shirt in 2026",
+   "a": "7604635785958001937",
+   "ua": "ambience.log",
+   "la": 181800,
+   "b": "7711562831669366047",
+   "ub": "schlayerr",
+   "lb": 70800
+  },
+  {
+   "sec": "Old Vice City",
+   "t": "Going Back",
+   "s": "Childhood memories vs the way back in the new game",
+   "a": "7712866486737636631",
+   "ua": "gtaretrovibe",
+   "la": 24200,
+   "b": "7713665216155979016",
+   "ub": "typicalgamer",
+   "lb": 24500
   }
  ],
  "compare": [
   {
    "id": "7713514970452856097",
-   "u": "gta.vi.tipsandtric",
+   "u": "gta.vi.tipsandtricks",
    "t": "Same road, 24 years later",
-   "l": 205300
+   "l": 205400
   },
   {
    "id": "7713564012381867294",
    "u": "chloeee08484",
-   "t": "What's left of the old city",
+   "t": "What's left of Tommy's city",
    "l": 117000
   },
   {
    "id": "7710978298293062934",
    "u": "averagepcgames",
-   "t": "The evolution of the city",
+   "t": "The evolution of Vice City",
    "l": 57000
   }
  ]
