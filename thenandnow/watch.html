@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Then & Now · Watch</title>
+<link rel="preconnect" href="https://www.youtube-nocookie.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://www.tiktok.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--pink:#FF3EA5;--orange:#FF9A3C;--teal:#19E3C8;--ink:#FFF4FA;--muted:#B9A8D6}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:#000;color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+  #stage{position:fixed;inset:0;background:#000}
+  .slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .45s;background:#000}
+  .slide.off-up{transform:translateY(-100%)} .slide.off-down{transform:translateY(100%)}
+  .frame{position:relative;width:100%;height:100%}
+  .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+  .wide .frame{height:auto;aspect-ratio:16/9}
+  .split .half{position:absolute;left:0;right:0;height:50%;overflow:hidden}
+  .split .half.top{top:0} .split .half.bot{bottom:0}
+  .split .half iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .split .seam{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,var(--orange),var(--pink),var(--teal));z-index:3;box-shadow:0 0 18px var(--pink)}
+  .yr{position:absolute;right:12px;z-index:4;font:800 12px Inter;letter-spacing:2px;padding:5px 10px;border-radius:999px;color:#120B24;pointer-events:none}
+  .top .yr{bottom:12px;background:var(--orange)} .bot .yr{bottom:12px;background:var(--teal)}
+  /* cinematic chrome */
+  #touch{position:fixed;inset:0;z-index:10}
+  .shade-t{position:fixed;left:0;right:0;top:0;height:22%;background:linear-gradient(#000c,#0000);z-index:11;pointer-events:none}
+  .shade-b{position:fixed;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#0000,#000d);z-index:11;pointer-events:none}
+  #brand{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:18px;z-index:12;pointer-events:none}
+  #brand b{display:block;font:20px Bungee;background:linear-gradient(90deg,var(--pink),var(--orange));-webkit-background-clip:text;color:transparent;line-height:1}
+  #brand i{display:block;font:12px Bungee;color:var(--teal);font-style:normal;letter-spacing:1px;margin-top:2px}
+  #meta{position:fixed;left:18px;right:70px;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:12;pointer-events:none}
+  #kicker{display:inline-block;font:800 11px Inter;letter-spacing:2px;padding:5px 10px;border-radius:999px;background:var(--pink);color:#120B24;margin-bottom:10px}
+  #title{font:30px/1.02 Bungee;text-shadow:0 2px 18px #000}
+  #sub{margin-top:8px;font:600 14px Inter;color:#e9dcf5;text-shadow:0 1px 8px #000}
+  #rail{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:12;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+  #rail span{width:4px;height:14px;border-radius:2px;background:#ffffff40;transition:all .3s}
+  #rail span.on{height:28px;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+  #hint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 4px);text-align:center;z-index:12;font:700 11px Inter;letter-spacing:2px;color:#ffffffa0;pointer-events:none;transition:opacity .6s}
+  #pause{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:13;pointer-events:none;opacity:0;transition:opacity .2s}
+  #pause.show{opacity:1}
+  #pause div{width:84px;height:84px;border-radius:50%;background:#0008;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;font-size:34px}
+  #sound{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:14px;z-index:14;width:40px;height:40px;border-radius:50%;background:#0007;border:1px solid #ffffff30;color:#fff;font-size:18px;display:none}
+  .loading::after{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;border:3px solid #ffffff22;border-top-color:var(--pink);animation:spin .8s linear infinite;z-index:1}
+  @keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="shade-t"></div><div class="shade-b"></div>
+<div id="brand"><b>GRAND THEFT</b><i>THEN &amp; NOW</i></div>
+<div id="meta"><span id="kicker"></span><div id="title"></div><div id="sub"></div></div>
+<div id="rail"></div>
+<div id="hint">SWIPE UP FOR MORE</div>
+<div id="pause"><div>❚❚</div></div>
+<div id="touch"></div>
+<button id="sound" aria-label="Sound">🔇</button>
+<script>
+const SITE='https://ofensiveai.github.io/thenandnow';
+const FALLBACK=[
+ {k:'yt',id:'rz1B4B2yBZY',kick:'OFFICIAL LAUNCH TRAILER',t:'Welcome to Vice City',s:'Rockstar Games · 2026'},
+ {k:'tt',id:'7711915427324005671',kick:'NIGHT DRIVE',t:'Neon After Dark',s:'@szymson70 · 47.8K likes'},
+ {k:'yt',id:'VQRLujxTm3c',kick:'OFFICIAL TRAILER 2',t:'Jason & Lucia',s:'Rockstar Games · 2025'},
+ {k:'tt',id:'7711680786327424286',kick:'THE HIGHWAY',t:'Full Speed',s:'@vrxwlf · 94K likes'},
+ {k:'split',a:'7480219778146209032',b:'7711915427324005671',kick:'THEN vs NOW',t:'24 Years Later',s:'2002 on top · 2026 below'},
+ {k:'tt',id:'7712241399277636895',kick:'DOWNTOWN',t:'Into the City',s:'@capobecutn · 61.2K likes'},
+ {k:'tt',id:'7713514970452856097',kick:'SIDE BY SIDE',t:'Same Road',s:'@gta.vi.tipsandtricks · 205.4K likes'},
+ {k:'yt',id:'QdBZY2fkU-0',kick:'OFFICIAL TRAILER 1',t:'Where It Started',s:'Rockstar Games · 2023'},
+ {k:'tt',id:'7715331768517266727',kick:'ON THE WATER',t:'Ferry Run',s:'@gta.vi.tipsandtricks · 30.3K likes'},
+ {k:'tt',id:'7711768966292573462',kick:'THE DUO',t:'Ride or Die',s:'@mtsfax · 464.7K likes'},
+ {k:'split',a:'7640530216196082965',b:'7715331768517266727',kick:'THEN vs NOW',t:'On the Water',s:'2002 on top · 2026 below'},
+ {k:'tt',id:'7714365436036500750',kick:'THE MISSION',t:'Until It Wasn\'t',s:'@nxptrite_gd · 383.9K likes'},
+ {k:'tt',id:'7711562831669366047',kick:'EASTER EGG',t:'Tommy\'s Shirt',s:'@schlayerr · 70.8K likes'},
+ {k:'tt',id:'7710978298293062934',kick:'EVOLUTION',t:'Then to Now',s:'@averagepcgames · 57K likes'}
+];
+const ok=id=>/^[\w-]{6,25}$/.test(id||'');
+const ytSrc=id=>`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0&modestbranding=1&controls=0&enablejsapi=1&iv_load_policy=3&origin=${encodeURIComponent(location.origin)}`;
+const ttSrc=(id,mute)=>`https://www.tiktok.com/player/v1/${id}?autoplay=1&loop=1&music_info=0&description=0&rel=0&controls=0&progress_bar=1&play_button=0&volume_control=0&fullscreen_button=0&timestamp=0&mute=${mute?1:0}`;
+let items=FALLBACK, cur=0, nodes=[], paused=false;
+const stage=document.getElementById('stage');
+function iframe(src){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.setAttribute('playsinline','');f.src=src;f.onload=()=>f.parentElement&&f.parentElement.classList.remove('loading');return f}
+function build(i){
+  const it=items[i];const s=document.createElement('div');s.className='slide off-down';
+  if(it.k==='yt'){s.classList.add('wide');}
+  if(it.k==='split'){s.classList.add('split');s.innerHTML='<div class="half top loading"><span class="yr">2002</span></div><div class="seam"></div><div class="half bot loading"><span class="yr">2026</span></div>';}
+  else{s.innerHTML='<div class="frame loading"></div>'}
+  stage.appendChild(s);return s;
+}
+function mount(i){
+  const it=items[i],s=nodes[i];if(!s||s.dataset.m)return;s.dataset.m=1;
+  if(it.k==='yt')s.querySelector('.frame').appendChild(iframe(ytSrc(it.id)));
+  else if(it.k==='tt')s.querySelector('.frame').appendChild(iframe(ttSrc(it.id,false)));
+  else{s.querySelector('.top').appendChild(iframe(ttSrc(it.a,false)));s.querySelector('.bot').appendChild(iframe(ttSrc(it.b,true)));}
+}
+function unmount(i){const s=nodes[i];if(!s||!s.dataset.m)return;delete s.dataset.m;s.querySelectorAll('iframe').forEach(f=>f.remove());s.querySelectorAll('.frame,.half').forEach(e=>e.classList.add('loading'))}
+function show(i){
+  if(i<0||i>=items.length)return;cur=i;paused=false;
+  nodes.forEach((s,j)=>{s.classList.toggle('off-up',j<i);s.classList.toggle('off-down',j>i);});
+  // only the current slide plays; neighbours are torn down so audio never overlaps
+  nodes.forEach((s,j)=>{if(j!==i)unmount(j)});mount(i);
+  const it=items[i];
+  document.getElementById('kicker').textContent=it.kick||'';
+  document.getElementById('title').textContent=it.t||'';
+  document.getElementById('sub').textContent=it.s||'';
+  [...document.querySelectorAll('#rail span')].forEach((d,j)=>d.classList.toggle('on',j===i));
+  if(i>0)document.getElementById('hint').style.opacity=0;
+}
+function post(msg){const s=nodes[cur];if(!s)return;s.querySelectorAll('iframe').forEach(f=>{try{f.contentWindow.postMessage(msg,'*')}catch(e){}})}
+function togglePause(){
+  paused=!paused;const it=items[cur];
+  if(it.k==='yt')post(JSON.stringify({event:'command',func:paused?'pauseVideo':'playVideo',args:[]}));
+  else post({type:paused?'pause':'play','x-tiktok-player':true});
+  const p=document.getElementById('pause');p.firstChild.textContent=paused?'▶':'❚❚';p.classList.add('show');if(!paused)setTimeout(()=>p.classList.remove('show'),500);
+}
+// gestures: swipe = next/prev, tap = pause
+let y0=null,t0=0;const touch=document.getElementById('touch');
+touch.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+touch.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
+  if(Math.abs(dy)>50){dy<0?show(cur+1):show(cur-1)}else if(Date.now()-t0<300)togglePause()},{passive:true});
+touch.addEventListener('click',e=>{if(!('ontouchstart' in window))togglePause()});
+addEventListener('wheel',(()=>{let lock=0;return e=>{if(Date.now()-lock<700)return;lock=Date.now();e.deltaY>0?show(cur+1):show(cur-1)}})(),{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowDown')show(cur+1);if(e.key==='ArrowUp')show(cur-1);if(e.key===' ')togglePause()});
+// advance when a video ends
+addEventListener('message',e=>{let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(_){return}
+  if(!d)return;
+  if(d.event==='onStateChange'&&d.info===0)show(cur+1);           // YouTube ended
+  if(d.event==='infoDelivery'&&d.info&&d.info.playerState===0)show(cur+1);
+});
+function start(list){
+  items=list.filter(it=>it.k==='split'?ok(it.a)&&ok(it.b):ok(it.id));
+  stage.innerHTML='';nodes=items.map((_,i)=>build(i));
+  document.getElementById('rail').innerHTML=items.map(()=>'<span></span>').join('');
+  const q=new URLSearchParams(location.search);show(Math.min(+q.get('i')||0,items.length-1));
+}
+window.setActive=on=>{if(on){mount(cur)}else{unmount(cur)}};
+start(FALLBACK);
+</script>
+</body>
+</html>
